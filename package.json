@@ -1,0 +1,26 @@
+
+{
+  "name": "interactive-navbar-project",
+  "version": "1.0.0",
+  "description": "A full-stack website with a fixed interactive navigation menu that changes color when scrolled or hovered.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "navbar",
+    "interactive",
+    "express",
+    "fullstack",
+    "webproject"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

@@ -1,0 +1,167 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root{
+  --bg-1: linear-gradient(180deg,#eef2f7 0%, #f6f8fb 100%);
+  --glass-bg: rgba(255,255,255,0.12);
+  --glass-border: rgba(255,255,255,0.18);
+  --accent: #00bcd4;
+  --text-dark: #1f2937;
+}
+
+html,body{
+  height:100%;
+}
+
+body {
+  background: var(--bg-1);
+  color: var(--text-dark);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:16px;
+  left:0; right:0;
+  margin:0 auto;
+  max-width:1200px;
+  padding:0 20px;
+  z-index:1200;
+}
+
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 18px;
+  border-radius:14px;
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.48), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+}
+
+.logo{
+  color:var(--text-dark);
+  font-weight:700;
+  font-size:1.15rem;
+  text-decoration:none;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:22px;
+  align-items:center;
+}
+
+.nav-link{
+  display:inline-block;
+  padding:8px 10px;
+  color:var(--text-dark);
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:550;
+  transition: all .18s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus{
+  background: rgba(0,0,0,0.04);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.nav-link[aria-current="page"]{
+  color:var(--accent);
+}
+
+.nav-toggle{
+  display:none;
+  border:0;
+  background:transparent;
+  padding:8px;
+}
+
+.hamburger{
+  width:22px; height:2px; background:var(--text-dark); display:block; position:relative; border-radius:2px;
+}
+.hamburger::before, .hamburger::after{ content:''; position:absolute; left:0; right:0; height:2px; background:var(--text-dark); border-radius:2px; }
+.hamburger::before{ top:-6px }
+.hamburger::after{ top:6px }
+
+/* Scrolled state - stronger glass */
+.navbar.scrolled .nav-inner{
+  background: rgba(20,25,30,0.75);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 8px 28px rgba(15,23,42,0.25);
+}
+.navbar.scrolled .logo, .navbar.scrolled .nav-link, .navbar.scrolled .hamburger{ color: #fff; }
+.navbar.scrolled .hamburger, .navbar.scrolled .hamburger::before, .navbar.scrolled .hamburger::after{ background:#fff }
+
+/* Page content */
+.page{ padding-top:110px }
+.container{ max-width:1100px; margin:36px auto; padding:0 20px; display:grid; grid-template-columns: repeat(3,1fr); gap:20px }
+
+.hero{ padding:60px 20px 30px }
+.hero-inner{ padding:36px; border-radius:14px; text-align:center }
+.hero h1{ font-size:2rem; margin-bottom:12px }
+.lead{ color:rgba(31,41,55,0.8); margin-bottom:18px }
+.cta{ display:inline-block; padding:10px 16px; background:var(--accent); color:#fff; border-radius:10px; text-decoration:none }
+
+.feature{ padding:22px; border-radius:12px }
+
+.glass-card{
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+}
+
+.spacer{ height:800px }
+
+/* Responsive */
+@media (max-width:900px){
+  .container{ grid-template-columns: repeat(2,1fr) }
+}
+@media (max-width:700px){
+  .container{ grid-template-columns: 1fr }
+  .nav-links{ position:fixed; right:18px; top:74px; background:rgba(255,255,255,0.95); flex-direction:column; padding:12px; border-radius:10px; display:none; box-shadow: 0 10px 30px rgba(15,23,42,0.12) }
+  .nav-links.open{ display:flex }
+  .nav-toggle{ display:block }
+  .nav-inner{ padding:10px }
+}
+
+/* small accessibility helpers */
+.nav-link:focus{ box-shadow: 0 0 0 3px rgba(0,188,212,0.12) }
+
+/* Contact form styles */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(15,23,42,0.06);
+  background: rgba(255,255,255,0.9);
+  font-size:0.95rem;
+  color: var(--text-dark);
+}
+
+.contact-form textarea{ resize:vertical }
+
+.contact-form input:focus, .contact-form textarea:focus{ outline:none; box-shadow: 0 6px 20px rgba(0,188,212,0.08); border-color: var(--accent) }
+
+.contact-form .cta{ padding:10px 14px; border-radius:8px }
+
+#form-status{ font-size:0.95rem }
+
+

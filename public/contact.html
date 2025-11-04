@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | My Interactive Site</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="logo" href="/">MyWebsite</a>
+
+      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Menu">
+        <span class="hamburger"></span>
+      </button>
+
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/about" class="nav-link">About</a></li>
+        <li><a href="/contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="container" style="margin-top:90px">
+      <article class="glass-card" style="padding:26px; grid-column: span 2;">
+        <h1>Contact Us</h1>
+        <p class="lead">Have a question, feedback, or want to collaborate? Send a message using the form and we'll get back to you.</p>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <input type="text" name="name" id="name" placeholder="Your name" required />
+            <input type="email" name="email" id="email" placeholder="Your email" required />
+          </div>
+
+          <input type="text" name="subject" id="subject" placeholder="Subject (optional)" style="margin-top:12px;" />
+          <textarea name="message" id="message" rows="6" placeholder="Your message" required style="margin-top:12px;"></textarea>
+
+          <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+            <button type="submit" class="cta">Send message</button>
+            <div id="form-status" role="status" aria-live="polite" style="color:green"></div>
+          </div>
+        </form>
+      </article>
+
+      <aside class="glass-card" style="padding:20px">
+        <h4>Other ways to reach us</h4>
+        <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+        <p>Phone: <strong>+1 (555) 123-4567</strong></p>
+        <p>Location: Anywhere, Earth</p>
+      </aside>
+    </section>
+
+    <section class="spacer"></section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
